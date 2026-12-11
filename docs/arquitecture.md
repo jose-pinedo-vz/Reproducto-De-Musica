@@ -6,7 +6,7 @@ Reglas para mantener un desarrollo ordenado y compatible entre integrantes del e
 - Se utiliza **Python 3.15** gestionado mediante `pyenv` (y entorno virtual aislado para el proyecto).
 
 ## Dependencias
-- `requirements.txt`: lista exacta de librerías de Python instaladas con `pip`. Toda librería nueva debe agregarse aquí.
+- `requirements.md`: lista exacta de librerías de Python instaladas con `pip`. Toda librería nueva debe agregarse aquí.
 - `system-dependencies.md`: paquetes o herramientas del sistema operativo (Linux) necesarios para ejecutar o compilar dependencias.
 - Si ocurre un error por dependencias faltantes, revisa primero estos archivos antes de instalar cosas sueltas.
 
