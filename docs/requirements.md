@@ -1,0 +1,6 @@
+Librerias de python 
+
+- textual
+- python-mpv
+- mutagen
+- textual-image
