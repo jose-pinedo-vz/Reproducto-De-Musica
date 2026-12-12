@@ -4,3 +4,4 @@ Librerias de python
 - python-mpv
 - mutagen
 - textual-image
+- textual-dev
