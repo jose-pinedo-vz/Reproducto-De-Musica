@@ -9,5 +9,14 @@ class PlaySong:
 
     # consultar en base de datos el numero de la cancion
     #
-    def LookSong(self) -> None:
+    def escojerSong(self) -> None:
+        pass
+
+
+    # buscar el archivo de la cacion
+    def loadSong(self) -> None:
+        pass
+
+    # reproducir cancion
+    def playSong(self ) -> None:
         pass

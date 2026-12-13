@@ -34,7 +34,7 @@ def tableExist() -> None:
         con.commit()
 
     except Exception as e:
-        con.Rollback()
+        con.rollback()
         print("Error: ", e)
 
     finally:
