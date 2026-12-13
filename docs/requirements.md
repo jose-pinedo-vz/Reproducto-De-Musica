@@ -5,3 +5,4 @@ Librerias de python
 - mutagen
 - textual-image
 - textual-dev
+- watchfiles
