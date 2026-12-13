@@ -44,14 +44,14 @@ def createArchiveConfigure() -> None:
 
 
 # actualizar sl estado del archivo
-def updateState(idSong: int, minute) -> None
+def updateState(idSong: int, minute) -> None:
     data = state
 
     data['idMusic'] = idSong
     data['minute'] = minute
 
     try:
-        with open(url, "w") as file:
+        with open(url, "w", encoding="utf-8") as file:
             json.dump(data, file)
     except Exception as e:
         print("Error: ", e)
