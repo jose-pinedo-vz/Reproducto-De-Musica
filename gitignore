@@ -34,3 +34,7 @@ Thumbs.db
 *~
 
 .python315/
+
+# archivos de configuracion
+rute.json
+state.json
