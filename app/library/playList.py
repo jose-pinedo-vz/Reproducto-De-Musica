@@ -26,9 +26,10 @@ def tableExist() -> None:
             CREATE TABLE IF NOT EXISTS songs
             (
                 id integer primary key,
-                name char(256),
-                duration float,
-                author char(256)
+                name char(256) none,
+                duration float none,
+                author char(256) none,
+                rute TEXT NOT NULL UNIQUE
             )
             """)
         con.commit()

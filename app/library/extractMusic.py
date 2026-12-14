@@ -1,3 +1,4 @@
+from ast import ExceptHandler
 import json
 from pathlib import Path
 from tabnanny import filename_only
@@ -35,5 +36,28 @@ def updateRute(newRute: str) -> None:
 
 
 
-def listSongs() -> None:
-    pass
+# Lista de todas las canciones encontradas asi como demas datos
+def listSongs() -> list:
+    # ruta de la musica
+    data = {}
+    try:
+        with open(rute, "r") as file:
+            data = json.load(file)
+
+    except Exception as e:
+        print("Error: ", e)
+
+    # extraer muscia
+    dir = Path(data['rute'])
+    files = list(dir.glob("*.mp3"))
+
+    # limpiar rutas
+    rutes = []
+    for e in files:
+        rutes.append(str(e))
+
+    return rutes
+
+# creteFile()
+# updateRute("/home/jose/Downloads/musicaprueba/")
+listSongs()
