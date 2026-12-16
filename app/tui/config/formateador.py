@@ -1,0 +1,18 @@
+
+def formateadorSong(nombre: str, duracion: str) -> str:
+    puntosMaximos = 119
+
+    ocupado = len(nombre) + len(duracion) + 2
+    puntosNecesarios = puntosMaximos - ocupado
+
+    if puntosNecesarios < 1:
+        puntosNecesarios = 1
+
+    puntos = ""
+    for _ in range(puntosNecesarios):
+        puntos += "."
+
+    txt_formateado = nombre + " " + puntos + " " + duracion
+
+    return txt_formateado
+
