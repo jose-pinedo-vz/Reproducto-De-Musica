@@ -6,3 +6,4 @@ Librerias de python
 - textual-image
 - textual-dev
 - watchfiles
+- textual-image
