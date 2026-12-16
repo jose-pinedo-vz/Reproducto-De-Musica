@@ -43,10 +43,3 @@ class Widgets:
         self.play = Button("", id = "playButton")
         self.siguiente = Button("󰒬", id = "siguienteButton")
         self.repetir = Button("󰑖", id = "repetirButton")
-
-        #CANCIONES
-        self.canciones = [
-            ("Tus ojos", "junior h", "04:00"), 
-            # ("Die with me", "bruno mars","04:01"), 
-            # ("esto es para ver cuantos puntos se ponen ya que son muchos para que esto lo pueda ver bien", "no hay", "00:01")
-        ]

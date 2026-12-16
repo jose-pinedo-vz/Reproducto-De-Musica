@@ -1,5 +1,6 @@
 $borde: solid;
 $color: green;
+$scroll: green;
 
 #pantallaPrincipal {
     width: 100%;
@@ -11,10 +12,17 @@ $color: green;
 
 #buscarContainer {
     width: 80%;
-    height: 7%;
+    height: 8%; 
     border: $borde $color;
     border-title-align: left;
     padding: 0 1;
+}
+#buscadorInteligente {
+    width: 100%;
+    height: auto;
+    border: none;
+    background: transparent;
+    padding: 0;
 }
 
 
@@ -36,18 +44,28 @@ $color: green;
     height: 85%;
 }
 #playlistContainer {
-    width: 25%;
-    min-height: 100%;
-    border: $borde $color;
-    border-title-align: center;
-    padding: 0 1
-}
-#musicaContainer {
-    width: 75%;
+    width: 20%;
     min-height: 100%;
     border: $borde $color;
     border-title-align: center;
     padding: 0 1;
+    overflow-y: auto;
+    scrollbar-color: $scroll;
+    scrollbar-color-active: $scroll;
+    scrollbar-color-hover: $scroll;
+    scrollbar-background: transparent;
+}
+#musicaContainer {
+    width: 80%;
+    min-height: 100%;
+    border: $borde $color;
+    border-title-align: center;
+    padding: 0 1;
+    overflow-y: auto;
+    scrollbar-color: $scroll;
+    scrollbar-color-active: $scroll;
+    scrollbar-color-hover: $scroll;
+    scrollbar-background: transparent;
 }
 
 

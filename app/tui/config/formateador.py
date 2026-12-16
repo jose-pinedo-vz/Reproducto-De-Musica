@@ -1,6 +1,6 @@
 
 def formateadorSong(nombre: str, duracion: str) -> str:
-    puntosMaximos = 119
+    puntosMaximos = 121
 
     ocupado = len(nombre) + len(duracion) + 2
     puntosNecesarios = puntosMaximos - ocupado

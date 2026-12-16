@@ -1,9 +1,10 @@
 from textual.app import App, ComposeResult
 from textual.containers import Container, Vertical, Horizontal
-from textual.widgets import Label
+from textual.widgets import Label, Input
 from textual_image.widget import Image
 from config.formateador import formateadorSong
 from widgets.Widgets import Widgets
+from canciones import Canciones
 
 
 class Intefaz(App):
@@ -13,12 +14,13 @@ class Intefaz(App):
     def compose(self) -> ComposeResult:
 
         ui = Widgets()
+        can = Canciones()
 
         #ACOMODO
 
         with Vertical(id = "pantallaPrincipal"):
             with ui.buscar:
-                yield Label("/", classes = "txt")
+                yield Input(placeholder = "/", id = "buscadorInteligente")
 
             with Horizontal(id = "contenedorTodo"):
 
@@ -30,8 +32,8 @@ class Intefaz(App):
                             yield Label("  Music 2", classes = "txt")
                             yield Label("  Music 3", classes = "txt")
                         with ui.musica:
-                            if ui.canciones:
-                                for titulo, artista, duracion in ui.canciones:
+                            if can.canciones:
+                                for titulo, artista, duracion in can.canciones:
                                     nombre_final = "  " + formateadorSong(titulo, duracion)
                                     yield Label(nombre_final, classes = "txt")
 
@@ -50,23 +52,23 @@ class Intefaz(App):
 
                 with Vertical(id = "columnaDerecha"):
                     with ui.playing:
-                        if ui.canciones:
-                            for titulo, artista, duracion in ui.canciones:
+                        if not can.canciones:
+                            for titulo, artista, duracion in can.canciones:
                                 yield Label(f"Name: {titulo}", classes = "txt")
                                 yield Label(f"Artist: {artista}", classes = "txt")
                                 yield Label(f"Duration: {duracion}", classes = "txt")
                                 yield Label("Image: ", classes = "txt")
-                                yield Image(ui.rutaImagen, id = "imagen")
+                                # yield Image(ui.rutaImagen, classes = "imagen")
 
                         else: 
                             yield Label("Name: Unknown", classes = "txt")
                             yield Label("Artist: Unknown", classes = "txt")
                             yield Label("Duration: Unknown", classes = "txt")
                             yield Label("Image: ", classes = "txt")
-                            yield Image(ui.rutaImagen, id = "imagen")
+                            # yield Image(ui.rutaImagen, classes = "imagen")
 
                     with ui.volumen:
-                        yield Label("30%", classes = "txt")
+                        yield Label("50%", classes = "txt")
 
                     yield ui.barrs
 
