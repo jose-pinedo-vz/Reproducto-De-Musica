@@ -1,4 +1,5 @@
 import sqlite3
+import extractMusic
 
 # nombre de la base de datos
 nameDB = "app/.configure/songs.sql"
@@ -40,3 +41,7 @@ def tableExist() -> None:
 
     finally:
         con.close()
+
+
+def keepMusic() -> None:
+    songs = extractMusic.listSongs()

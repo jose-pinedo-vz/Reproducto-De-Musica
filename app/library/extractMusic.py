@@ -58,6 +58,5 @@ def listSongs() -> list:
 
     return rutes
 
-# creteFile()
-# updateRute("/home/jose/Downloads/musicaprueba/")
-listSongs()
+
+def decoderMusic() -> dic:

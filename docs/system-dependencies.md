@@ -1,1 +1,2 @@
-pipwire
+- pipwire
+- mpv
