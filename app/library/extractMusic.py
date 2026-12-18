@@ -57,6 +57,3 @@ def listSongs() -> list:
         rutes.append(str(e))
 
     return rutes
-
-
-def decoderMusic() -> dic:
