@@ -109,10 +109,10 @@ $scroll: green;
     border-title-align: center;
     padding: 0 1;
 }
-#imagen {
-    margin-top: 1;
-    width: 40;
-    height: 15;
+.imagen {
+    width: 100%;
+    height: 1fr;
+    border: green;
 }
 #volumenContainer {
     width: 100%;

@@ -24,7 +24,7 @@ class Widgets:
         self.playing.border_title = "Playing"
 
         #IMAGEN PARA EL PLAYING
-        self.rutaImagen = str(Path("~/User/user.jpg").expanduser())
+        self.rutaImagen = "app/tui/image/NotMusic.jpeg"
 
         #VOLUMEN
         self.volumen = Container(id = "volumenContainer")
