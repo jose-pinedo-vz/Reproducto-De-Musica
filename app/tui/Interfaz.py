@@ -5,7 +5,8 @@ from textual_image.widget import Image
 
 from config.formateador import formateadorSong
 from widgets.widgets import Widgets
-from canciones import Canciones
+from examples.canciones import Canciones
+from examples.playlist import Playlist
 from config.buscador import buscar
 from config.eventos import actualizarLista
 
@@ -18,6 +19,7 @@ class Intefaz(App):
 
         self.ui = Widgets()
         self.can = Canciones()
+        self.playlst = Playlist()
         self.actual = 0
 
         #ACOMODO
@@ -31,10 +33,10 @@ class Intefaz(App):
                 with Vertical(id = "columnaIzquierda"): 
                     with Horizontal(id = "exploradorPlay-Song"):
                         with self.ui.playlist:
-                            yield Label("  Music", classes = "txt")
-                            yield Label("  Music 1", classes = "txt")
-                            yield Label("  Music 2", classes = "txt")
-                            yield Label("  Music 3", classes = "txt")
+                            yield Label("  Musica", classes = "txt")
+                            if self.playlst.playlist: 
+                                for playlst in self.playlst.playlist:
+                                    yield Label("  " + playlst, classes = "txt")
 
                         with self.ui.musica:
                             if self.can.canciones:
@@ -43,7 +45,7 @@ class Intefaz(App):
                                     yield Label(nombre_final, classes = "txt")
 
                             else : 
-                                yield Label("  Unknown .......................................................................................................... 00:00", classes = "txt")
+                                yield Label("Sin canciones, por", classes = "txt")
 
                     with self.ui.progreso:
                         yield Label("00:00  |  00:00", classes = "txt")
@@ -73,7 +75,8 @@ class Intefaz(App):
                             yield Image(self.ui.rutaImagen, classes = "imagen")
 
                     with self.ui.volumen:
-                        yield Label("50%", classes = "txt")
+                        yield self.ui.barraVolumen
+
 
                     yield self.ui.barrs
 

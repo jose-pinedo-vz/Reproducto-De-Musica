@@ -1,4 +1,4 @@
-from canciones import Canciones
+from examples.canciones import Canciones
 
 songs = Canciones()
 

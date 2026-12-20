@@ -44,7 +44,7 @@ $scroll: green;
     height: 85%;
 }
 #playlistContainer {
-    width: 20%;
+    width: 23%;
     min-height: 100%;
     border: $borde $color;
     border-title-align: center;
@@ -55,8 +55,13 @@ $scroll: green;
     scrollbar-color-hover: $scroll;
     scrollbar-background: transparent;
 }
+#playlistContainer > Label {
+    width: 100%;
+    height: auto;
+    /* margin-bottom: 1; */
+}
 #musicaContainer {
-    width: 80%;
+    width: 77%;
     min-height: 100%;
     border: $borde $color;
     border-title-align: center;
