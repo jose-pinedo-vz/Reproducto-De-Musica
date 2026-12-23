@@ -13,8 +13,8 @@ class BarraVolumen(Widget):
     arrastrando = False
 
     # ESTO NO ESTA PROBADO, SEGUN ESTO MIRA EL VOLUMEN Y LO CAMBIA EN TIEMPO REAL CADA QUE SE MUEVE CON LA BARRA
-    def watch_volumen(self, nuevo: int) -> None:
-        self.app.mixer.set_volumen(nuevo / 100)
+    # def watch_volumen(self, nuevo: int) -> None:
+    #     self.app.mixer.set_volumen(nuevo / 100)
 
     def on_mouse_down(self, event: MouseDown) -> None:
         if event.button == 1:
