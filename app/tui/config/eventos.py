@@ -13,16 +13,16 @@ def actualizarLista(ui, texto: str) -> None:
     if filtradas:
 
         for titulo, artista, duracion in filtradas:
-            nombre_final = "  " + formateadorSong(titulo, duracion)
-            ui.musica.mount(Label(nombre_final, classes = "txt"))
+            nombreFinal = "  " + formateadorSong(titulo, duracion)
+            ui.musica.mount(Label(nombreFinal, classes = "txt"))
 
     else : 
         ui.musica.mount(Label("Sin resultados", classes = "txt"))
 
-# se actualiza la barra del volumen 
-def actualizarPorcentajeBarraVolumen(ancho: int, x: int) -> int:
+# SE ACTUALIZA EL PORCENTAJE DE LA BARRA
+def actualizarPorcentajeBarra(ancho: int, x: int) -> int:
     if ancho <= 0: 
-        return
+        return 0
 
     anchoFinal = ancho - 1
 
@@ -38,3 +38,11 @@ def actualizarPorcentajeBarraVolumen(ancho: int, x: int) -> int:
         porcentaje = round((posicion / anchoFinal) * 100)
 
     return porcentaje
+
+# SE ACTUALIZA LOS SEGUNDOS DE LA BARRA DE PROGRESO
+def actualizarSegundosBarraProgreso(actual: int, total: int) -> int:
+    if total > 0: 
+        avance = round(actual / total * 100)
+        return avance
+    else: 
+        return 0

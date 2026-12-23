@@ -4,6 +4,7 @@ from textual.widgets import Label, Input
 from textual_image.widget import Image
 
 from config.formateador import formateadorSong
+from config.formateador import formateadorDuracion
 from widgets.widgets import Widgets
 from examples.canciones import Canciones
 from examples.playlist import Playlist
@@ -41,14 +42,14 @@ class Intefaz(App):
                         with self.ui.musica:
                             if self.can.canciones:
                                 for titulo, artista, duracion in self.can.canciones:
-                                    nombre_final = "  " + formateadorSong(titulo, duracion)
-                                    yield Label(nombre_final, classes = "txt")
+                                    nombreFinal = "  " + formateadorSong(titulo, duracion)
+                                    yield Label(nombreFinal, classes = "txt")
 
                             else : 
                                 yield Label("Sin canciones, por", classes = "txt")
 
                     with self.ui.progreso:
-                        yield Label("00:00  |  00:00", classes = "txt")
+                        yield self.ui.barraProgreso
 
                     with Horizontal(id = "botones"):
                         yield self.ui.atras
@@ -83,10 +84,32 @@ class Intefaz(App):
 
     # EVENTOS
 
-    # para ver que se escribe en el imput
+    # SE USA PARA CUANDO SE MONTA LA APLICACION
+    def on_mount(self) -> None: 
+        self.segundos = 0
+        self.set_interval(1, self.tick)
+
+    # PARA VER QUE SE ESCRIBE EN EL IMPUT
     def on_input_changed(self, event: Input.Changed) -> None: 
         if event.input.id == "buscadorInteligente":
             actualizarLista(self.ui, event.value)
+
+    # PARA QUE SE MUEVA LA BARRA DE PROGRESO AUTOMATICAMENTE
+    def tick(self) -> None:
+        titulo, artista, duracion = self.can.canciones[self.actual]
+        total = formateadorDuracion(duracion) 
+
+        barra = self.ui.barraProgreso
+
+        if barra.solto: 
+            self.segundos = round(barra.progreso / 100 * total)
+            barra.solto = False
+
+        elif self.segundos < total: 
+            self.segundos += 1
+
+        barra.actualizar(self.segundos, total)
+            
 
 if __name__ == "__main__":
     app = Intefaz()

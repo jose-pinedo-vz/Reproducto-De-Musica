@@ -12,7 +12,11 @@ def formateadorSong(nombre: str, duracion: str) -> str:
     for _ in range(puntosNecesarios):
         puntos += "."
 
-    txt_formateado = nombre + " " + puntos + " " + duracion
+    txtFormateado = nombre + " " + puntos + " " + duracion
 
-    return txt_formateado
+    return txtFormateado
 
+def formateadorDuracion(duracion: str) -> int: 
+    min, seg = duracion.split(":")
+    duracionFormateada = int(min) * 60 + int(seg)
+    return duracionFormateada

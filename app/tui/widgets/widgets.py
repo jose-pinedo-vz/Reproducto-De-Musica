@@ -2,7 +2,8 @@ from pathlib import Path
 from textual.containers import Container
 from textual.widgets import Button
 
-from widgets.barras import Bars
+from widgets.barras import BarraVolumen
+from widgets.barras import BarraProgreso
 
 class Widgets: 
 
@@ -31,11 +32,12 @@ class Widgets:
         #VOLUMEN
         self.volumen = Container(id = "volumenContainer")
         self.volumen.border_title = "Volume"
-        self.barraVolumen = Bars(id = "volumenBar")
+        self.barraVolumen = BarraVolumen(id = "barraVolumen")
 
         #PROGRESO
         self.progreso = Container(id = "progresoContainer")
         self.progreso.border_title = "Progress"
+        self.barraProgreso = BarraProgreso(id = "barraProgreso")
 
         #Barras
         self.barrs = Container(id = "barrasContainer")
