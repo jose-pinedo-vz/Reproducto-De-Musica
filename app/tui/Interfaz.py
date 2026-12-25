@@ -1,20 +1,27 @@
+# Textual
 from textual.app import App, ComposeResult
 from textual.containers import Container, Vertical, Horizontal
 from textual.widgets import Label, Input
 from textual_image.widget import Image
 
+# Archivos
 from config.formateador import formateadorSong
-from config.formateador import formateadorDuracion
 from widgets.widgets import Widgets
 from examples.canciones import Canciones
 from examples.playlist import Playlist
 from config.buscador import buscar
-from config.eventos import actualizarLista
+
+# Principales (sobreescritura de textual)
+from config.management import Management
+from config.keybindings.actions import Action
+from config.keybindings.bindings import BINDINGS 
 
 
-class Intefaz(App):
-    
+class Intefaz(Management, App):
+    ALLOW_SELECT = False
     CSS_PATH = "tcss/style.tcss"
+
+    # BINDINGS = BINDINGS
 
     def compose(self) -> ComposeResult:
 
@@ -46,7 +53,7 @@ class Intefaz(App):
                                     yield Label(nombreFinal, classes = "txt")
 
                             else : 
-                                yield Label("Sin canciones, por", classes = "txt")
+                                yield Label("Sin canciones, por", classes = "txtAlt")
 
                     with self.ui.progreso:
                         yield self.ui.barraProgreso
@@ -80,36 +87,6 @@ class Intefaz(App):
 
 
                     yield self.ui.barrs
-
-
-    # EVENTOS
-
-    # SE USA PARA CUANDO SE MONTA LA APLICACION
-    def on_mount(self) -> None: 
-        self.segundos = 0
-        self.set_interval(1, self.tick)
-
-    # PARA VER QUE SE ESCRIBE EN EL IMPUT
-    def on_input_changed(self, event: Input.Changed) -> None: 
-        if event.input.id == "buscadorInteligente":
-            actualizarLista(self.ui, event.value)
-
-    # PARA QUE SE MUEVA LA BARRA DE PROGRESO AUTOMATICAMENTE
-    def tick(self) -> None:
-        titulo, artista, duracion = self.can.canciones[self.actual]
-        total = formateadorDuracion(duracion) 
-
-        barra = self.ui.barraProgreso
-
-        if barra.solto: 
-            self.segundos = round(barra.progreso / 100 * total)
-            barra.solto = False
-
-        elif self.segundos < total: 
-            self.segundos += 1
-
-        barra.actualizar(self.segundos, total)
-            
 
 if __name__ == "__main__":
     app = Intefaz()

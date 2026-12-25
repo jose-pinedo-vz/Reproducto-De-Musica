@@ -3,8 +3,7 @@ from textual.reactive import reactive
 from textual.widget import Widget
 from rich.text import Text
 
-from config.eventos import actualizarPorcentajeBarra
-from config.eventos import actualizarSegundosBarraProgreso
+from config.funciones import actualizarPorcentajeBarra, actualizarSegundosBarraProgreso
 
 class BarraVolumen(Widget):
     ALLOW_SELECT = False

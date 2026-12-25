@@ -1,7 +1,7 @@
 from textual.widgets import Label
 
 from config.buscador import buscar
-from config.formateador import formateadorSong
+from config.formateador import formateadorSong, formateadorDuracion
 
 
 # SE ACTUALIZA EN CONTAINER DE "SONGS" CADA QUE SE ESCRIBE ALGO EN "SEARCH"
@@ -46,3 +46,23 @@ def actualizarSegundosBarraProgreso(actual: int, total: int) -> int:
         return avance
     else: 
         return 0
+
+
+# PARA QUE SE MUEVA LA BARRA DE PROGRESO AUTOMATICAMENTE
+def actualizarProgreso(app) -> None:
+    if not app.can.canciones:
+        return
+
+    titulo, artista, duracion = app.can.canciones[app.actual]
+    total = formateadorDuracion(duracion) 
+
+    barra = app.ui.barraProgreso
+
+    if barra.solto: 
+        app.segundos = round(barra.progreso / 100 * total)
+        barra.solto = False
+
+    elif app.segundos < total: 
+        app.segundos += 1
+
+    barra.actualizar(app.segundos, total)
