@@ -5,9 +5,9 @@ from textual.binding import Binding
 BINDINGS = [
 
     #Movimiento 
-    Binding("j, down", "mover(1)", "Abajo"), # movimiento hacia abajo
-    Binding("k, up", "mover(-1)", "Arriba"),  # movimiento hacia arriba
-    Binding("G", "if(final)", "Final"),  # ir hasta el final
+    Binding("j,down", "mover(1)", "Abajo"), # movimiento hacia abajo
+    Binding("k,up", "mover(-1)", "Arriba"),  # movimiento hacia arriba
+    Binding("G", "ir('final')", "Final"),  # ir hasta el final
 
     #Reproduccion
     Binding("enter", "reproducir", "Reproducion"),  # reproducir cancion
@@ -30,14 +30,14 @@ BINDINGS = [
     Binding("shift+tab", "pestaña(-1)", "Anterior pestaña", priority = True),  #  cambiar de panel (de Derecha a Izquierda)
 
     #Ventanas
-    Binding("ctrl+h", "panel(playlist)", "Izquierda"),  # cambiar de panel (playlist)
-    Binding("ctrl+l", "panel(musica)", "Derecha"),  # cambiar de panel (musica)
+    Binding("ctrl+h", "panel('playlist')", "Izquierda"),  # cambiar de panel (playlist)
+    Binding("ctrl+l", "panel('musica')", "Derecha"),  # cambiar de panel (musica)
     Binding("ctrl+k", "buscar", "Arriba"),  # cambiar de panel (buscar)
-    Binding("ctrl+j", "panel(musica)", "Abajo")  # cambiar de panel (musica)
+    Binding("ctrl+j", "panel('musica')", "Abajo"),  # cambiar de panel (musica)
 ]
 
 SEQUENCES = {
-    "gg" : "ir(inicio)", # ir hasta el inicio
+    "gg" : "ir('inicio)'", # ir hasta el inicio
     "dd" : "eliminar", # eliminar una cancion
     "yy" : "copiar", # copiar una cancion
     "a" : "crear_carpeta", # crear una playlist

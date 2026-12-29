@@ -1,6 +1,7 @@
 $borde: solid;
 $color: green;
-$scroll: green;
+$scroll: #1a3a1a;
+$seleccion: green;
 
 #pantallaPrincipal {
     width: 100%;
@@ -54,11 +55,12 @@ $scroll: green;
     scrollbar-color-active: $scroll;
     scrollbar-color-hover: $scroll;
     scrollbar-background: transparent;
+    scrollbar-size-vertical: 1;
 }
 #playlistContainer > Label {
-    width: 100%;
+    width: 1fr;
     height: auto;
-    /* margin-bottom: 1; */
+    margin-right: 1;
 }
 #musicaContainer {
     width: 77%;
@@ -71,6 +73,7 @@ $scroll: green;
     scrollbar-color-active: $scroll;
     scrollbar-color-hover: $scroll;
     scrollbar-background: transparent;
+    scrollbar-size-vertical: 1;
 }
 
 
@@ -133,4 +136,16 @@ $scroll: green;
     border: $borde $color;
     border-title-align: center;
     padding: 0 1;
+}
+
+.txt.seleccionada {
+    background: $seleccion;
+    color: white;
+    text-style: bold;
+}
+
+.txt.marcada { 
+    background: $seleccion;
+    color: white;
+    text-style: bold;
 }

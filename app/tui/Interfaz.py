@@ -17,11 +17,12 @@ from config.keybindings.actions import Action
 from config.keybindings.bindings import BINDINGS 
 
 
-class Intefaz(Management, App):
+class Intefaz(Management, Action, App):
+    AUTO_FOCUS = ""
     ALLOW_SELECT = False
     CSS_PATH = "tcss/style.tcss"
 
-    # BINDINGS = BINDINGS
+    BINDINGS = BINDINGS
 
     def compose(self) -> ComposeResult:
 
